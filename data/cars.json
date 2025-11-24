@@ -1,0 +1,32 @@
+[
+    {
+        "id": "3d05a356-a352-4c6e-92a8-d62c8cee4bcc",
+        "brend": "bmw",
+        "Model": "BMW M5 CS Competetion",
+        "price": "150000$"
+    },
+    {
+        "id": "5617d605-7311-4054-82d9-8a8cb02ba418",
+        "brend": "bmw",
+        "Model": "BMW M5 CS Competetion",
+        "price": "150000$"
+    },
+    {
+        "id": "ce936e84-0326-42bd-b1dd-cb2dd40bd0b6",
+        "brend": "Lamborghini",
+        "Model": "Lamborghini Aventador",
+        "price": "4000000$"
+    },
+    {
+        "id": "dc32c400-5a39-48fa-b0f4-f5db33c50a87",
+        "brend": "Lamborghini",
+        "Model": "Lamborghini Huracan",
+        "price": "65000000$"
+    },
+    {
+        "id": "1f77420c-dc79-4a1c-9d68-ec1a3e3a7e00",
+        "brend": "Mercedes-Benz",
+        "Model": "Mercedes-Benz Gelendwagen 65 AMG",
+        "price": "350000$"
+    }
+]
