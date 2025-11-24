@@ -1,0 +1,47 @@
+[
+    {
+        "id": "54957795-2a83-4bd3-82ba-03c2bf3f4674",
+        "Brend": "Iphone",
+        "Model": "Iphone 17 Pro Max"
+    },
+    {
+        "id": "836e90e0-0470-4972-9784-d5a7cf1ba6a1",
+        "Brend": "Iphone",
+        "Model": "Iphone 17 Air"
+    },
+    {
+        "id": "504efd60-158b-444d-ba40-dd0c0a2c2ee6",
+        "Brend": "Iphone",
+        "Model": "Iphone 16 Pro Max"
+    },
+    {
+        "id": "c4a7e74f-cce7-4d59-aa0f-81bd1230675a",
+        "Brend": "Samsung",
+        "Model": "Samsung Galaxy S21"
+    },
+    {
+        "id": "0d77e204-6a17-47a1-958e-d86a99eff9b8",
+        "Brend": "Samsung",
+        "Model": "Samsung Galaxy S25 Ultra"
+    },
+    {
+        "id": "4dc67c2a-38e6-4384-89b8-a309282afe14",
+        "Brend": "Samsung",
+        "Model": "Samsung Galaxy Note20"
+    },
+    {
+        "id": "8dc7bd09-a983-4923-812c-f00c97111c89",
+        "Brend": "Samsung",
+        "Model": "Samsung Galaxy Note20"
+    },
+    {
+        "id": "50336652-1120-406a-aa3e-cd165f6a6948",
+        "Brend": "Samsung",
+        "Model": "Samsung Galaxy S26 Ultra"
+    },
+    {
+        "id": "5f709461-b2e6-42c7-8371-4486991c1e8f",
+        "Brend": "Samsung",
+        "Model": "Samsung Galaxy S26 Ultra"
+    }
+]

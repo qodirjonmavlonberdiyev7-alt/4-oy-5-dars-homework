@@ -1,0 +1,37 @@
+[
+    {
+        "id": "689f9dca-8889-479a-88f6-270318256045",
+        "Liga": "La Liga",
+        "Club_name": "Real Madrid"
+    },
+    {
+        "id": "91daa0c1-d1c4-419f-9516-c424479dd0fa",
+        "Liga": "La Liga",
+        "Club_name": "Barcelona"
+    },
+    {
+        "id": "e54f1e63-b9d3-4ad2-83b6-648470809b80",
+        "Liga": "La Liga",
+        "Club_name": "Atletico Madrid"
+    },
+    {
+        "id": "fed4623f-1a91-4019-90c8-7d23be7c63a0",
+        "Liga": "La Liga",
+        "Club_name": "Sevilla"
+    },
+    {
+        "id": "36633ab5-2103-4ebf-8d2c-fd182a17bb59",
+        "Liga": "Premier Liga",
+        "Club_name": "Manchester City"
+    },
+    {
+        "id": "9eb9b632-61aa-43fe-93b1-9afa52be77ab",
+        "Liga": "Premier Liga",
+        "Club_name": "Liverpool"
+    },
+    {
+        "id": "9af88ccd-dd79-4f60-8fd5-e75251c6c6e4",
+        "Liga": "Premier Liga",
+        "Club_name": "Chelsea"
+    }
+]
