@@ -440,9 +440,434 @@ const app = http.createServer((req, res) => {
       }))
   }
 
+//GET capital
+
+  if (req.method === "GET" && req.url === "/get-all-capital") {
+    try {
+      const fileData = read_file("capital.json");
+
+      res.writeHead(200, options);
+      res.end(JSON.stringify(fileData));
+    } catch (error) {
+      res.writeHead(500, options);
+      res.end(
+        JSON.stringify({
+          message: error.message,
+        })
+      );
+    }
+  }
 
 
+  //GETONE capital
+   if (req.method === "GET" && req.url === `/get-one-capital/${reqID}`) {
+    try {
+      const fileData = read_file("capital.json");
 
+      const foundedCapital = fileData.find((capital) => capital.id === reqID);
+
+      if (!foundedCapital) {
+        res.writeHead(404, options);
+        return res.end(
+          JSON.stringify({
+            Message: "Capital not founded",
+          })
+        );
+      }
+
+      res.writeHead(200, options);
+      res.end(JSON.stringify(foundedCapital));
+    } catch (error) {
+      res.writeHead(500, options);
+      res.end(
+        JSON.stringify({
+          message: error.message,
+        })
+      );
+    }
+  }
+
+  //POST capital
+  if (req.method === "POST" && req.url === "/add-capital") {
+    try {
+      req.on("data", (a) => {
+        const data = JSON.parse(a);
+        const { Country, Capital } = data;
+        const fileData = read_file("capital.json");
+
+        fileData.push({
+          id: uuid.v4(),
+          Country,
+          Capital
+        });
+
+        write_file("capital.json", fileData);
+        res.writeHead(201, options);
+
+        res.end(
+          JSON.stringify({
+            message: "Successfully added a new capital",
+          })
+        );
+      });
+    } catch (error) {
+      res.writeHead(500, options);
+      res.end(
+        JSON.stringify({
+          message: error.message,
+        })
+      );
+    }
+  }
+
+//PUT capital
+
+  if (req.method === "PUT" && req.url === `/update-capital/${reqID}`) {
+    req.on("data", (chunk) => {
+      const data = JSON.parse(chunk);
+      const { Country, Capital} = data;
+
+      const fileData = read_file("capital.json")
+
+      const foundedCapital = fileData.find((capital) => capital.id === reqID)
+
+      if(!foundedCapital){
+        res.writeHead(404,options)
+
+       return res.end(JSON.stringify({
+        Message: "Capital not founded"
+       }))
+      }
+
+      fileData.forEach((capital) => {
+        if(capital.id === reqID){
+          capital.Country = Country ? Country : capital.Country
+          capital.Capital = Capital ? Capital : capital.Capital
+         
+        }
+      })
+
+      write_file("capital.json",fileData)
+      res.writeHead(200,options)
+      res.end(JSON.stringify({
+        Message: "Capital has been updated"
+      }))
+    });
+  }
+
+
+//DELETE capital
+
+  if(req.method === "DELETE" && req.url === "/delete-capital/" + reqID){
+      const fileData = read_file("capital.json")
+
+      const foundedCapital= fileData.find((a) => a.id === reqID)
+
+      if(!foundedCapital){
+        res.writeHead(404,options)
+        return res.end(JSON.stringify({
+          Message: "Capital not found"
+        }))
+      }
+
+      fileData.forEach((b,index) => {
+        if(b.id === reqID){
+          fileData.splice(index,1)
+        }
+      })
+
+      write_file("capital.json", fileData)
+      res.writeHead(200,options)
+      res.end(JSON.stringify({
+        Message: "Capital has been deleted successfully"
+      }))
+  }
+
+
+  //GET book
+
+  if (req.method === "GET" && req.url === "/get-all-book") {
+    try {
+      const fileData = read_file("book.json");
+
+      res.writeHead(200, options);
+      res.end(JSON.stringify(fileData));
+    } catch (error) {
+      res.writeHead(500, options);
+      res.end(
+        JSON.stringify({
+          message: error.message,
+        })
+      );
+    }
+  }
+
+//GETONE book
+   if (req.method === "GET" && req.url === `/get-one-book/${reqID}`) {
+    try {
+      const fileData = read_file("book.json");
+
+      const foundedBook = fileData.find((book) => book.id === reqID);
+
+      if (!foundedBook) {
+        res.writeHead(404, options);
+        return res.end(
+          JSON.stringify({
+            Message: "Book not founded",
+          })
+        );
+      }
+
+      res.writeHead(200, options);
+      res.end(JSON.stringify(foundedBook));
+    } catch (error) {
+      res.writeHead(500, options);
+      res.end(
+        JSON.stringify({
+          message: error.message,
+        })
+      );
+    }
+  }
+
+ //POST book
+  if (req.method === "POST" && req.url === "/add-book") {
+    try {
+      req.on("data", (a) => {
+        const data = JSON.parse(a);
+        const { Author, Name } = data;
+        const fileData = read_file("book.json");
+
+        fileData.push({
+          id: uuid.v4(),
+          Author,
+          Name
+        });
+
+        write_file("book.json", fileData);
+        res.writeHead(201, options);
+
+        res.end(
+          JSON.stringify({
+            message: "Successfully added a new book",
+          })
+        );
+      });
+    } catch (error) {
+      res.writeHead(500, options);
+      res.end(
+        JSON.stringify({
+          message: error.message,
+        })
+      );
+    }
+  }
+
+
+  //PUT book
+
+  if (req.method === "PUT" && req.url === `/update-book/${reqID}`) {
+    req.on("data", (chunk) => {
+      const data = JSON.parse(chunk);
+      const { Author, Name} = data;
+
+      const fileData = read_file("book.json")
+
+      const foundedBook = fileData.find((book) => book.id === reqID)
+
+      if(!foundedBook){
+        res.writeHead(404,options)
+
+       return res.end(JSON.stringify({
+        Message: "Book not founded"
+       }))
+      }
+
+      fileData.forEach((capital) => {
+        if(book.id === reqID){
+          book.Author = Author ? Author : book.Author
+          book.Name = Name ? Name : book.Name
+         
+        }
+      })
+
+      write_file("book.json",fileData)
+      res.writeHead(200,options)
+      res.end(JSON.stringify({
+        Message: "Book has been updated"
+      }))
+    });
+  }
+
+
+//DELETE book
+
+  if(req.method === "DELETE" && req.url === "/delete-book/" + reqID){
+      const fileData = read_file("book.json")
+
+      const foundedBook= fileData.find((a) => a.id === reqID)
+
+      if(!foundedBook){
+        res.writeHead(404,options)
+        return res.end(JSON.stringify({
+          Message: "Book not found"
+        }))
+      }
+
+      fileData.forEach((b,index) => {
+        if(b.id === reqID){
+          fileData.splice(index,1)
+        }
+      })
+
+      write_file("book.json", fileData)
+      res.writeHead(200,options)
+      res.end(JSON.stringify({
+        Message: "Book has been deleted successfully"
+      }))
+  }
+
+ //GET fruit
+
+  if (req.method === "GET" && req.url === "/get-all-fruit") {
+    try {
+      const fileData = read_file("fruit.json");
+
+      res.writeHead(200, options);
+      res.end(JSON.stringify(fileData));
+    } catch (error) {
+      res.writeHead(500, options);
+      res.end(
+        JSON.stringify({
+          message: error.message,
+        })
+      );
+    }
+  }
+
+//GETONE fruit
+   if (req.method === "GET" && req.url === `/get-one-fruit/${reqID}`) {
+    try {
+      const fileData = read_file("fruit.json");
+
+      const foundedFruit = fileData.find((fruit) => fruit.id === reqID);
+
+      if (!foundedFruit) {
+        res.writeHead(404, options);
+        return res.end(
+          JSON.stringify({
+            Message: "Fruit not founded",
+          })
+        );
+      }
+
+      res.writeHead(200, options);
+      res.end(JSON.stringify(foundedFruit));
+    } catch (error) {
+      res.writeHead(500, options);
+      res.end(
+        JSON.stringify({
+          message: error.message,
+        })
+      );
+    }
+  }
+
+ //POST fruit
+  if (req.method === "POST" && req.url === "/add-fruit") {
+    try {
+      req.on("data", (a) => {
+        const data = JSON.parse(a);
+        const { Family, name } = data;
+        const fileData = read_file("fruit.json");
+
+        fileData.push({
+          id: uuid.v4(),
+          Family,
+          name
+        });
+
+        write_file("fruit.json", fileData);
+        res.writeHead(201, options);
+
+        res.end(
+          JSON.stringify({
+            message: "Successfully added a new fruit",
+          })
+        );
+      });
+    } catch (error) {
+      res.writeHead(500, options);
+      res.end(
+        JSON.stringify({
+          message: error.message,
+        })
+      );
+    }
+  }
+
+ //PUT book
+
+  if (req.method === "PUT" && req.url === `/update-fruit/${reqID}`) {
+    req.on("data", (chunk) => {
+      const data = JSON.parse(chunk);
+      const { Family, name} = data;
+
+      const fileData = read_file("fruit.json")
+
+      const foundedFruit = fileData.find((fruit) => fruit.id === reqID)
+
+      if(!foundedFruit){
+        res.writeHead(404,options)
+
+       return res.end(JSON.stringify({
+        Message: "Fruit not founded"
+       }))
+      }
+
+      fileData.forEach((capital) => {
+        if(fruit.id === reqID){
+          fruit.Family = Family ? Family : fruit.Family
+          fruit.name = name ? name : fruit.name
+         
+        }
+      })
+
+      write_file("fruit.json",fileData)
+      res.writeHead(200,options)
+      res.end(JSON.stringify({
+        Message: "Fruit has been updated"
+      }))
+    });
+  }
+
+
+//DELETE book
+
+  if(req.method === "DELETE" && req.url === "/delete-fruit/" + reqID){
+      const fileData = read_file("fruit.json")
+
+      const foundedFruit= fileData.find((a) => a.id === reqID)
+
+      if(!foundedFruit){
+        res.writeHead(404,options)
+        return res.end(JSON.stringify({
+          Message: "Fruit not found"
+        }))
+      }
+
+      fileData.forEach((b,index) => {
+        if(b.id === reqID){
+          fileData.splice(index,1)
+        }
+      })
+
+      write_file("fruit.json", fileData)
+      res.writeHead(200,options)
+      res.end(JSON.stringify({
+        Message: "Fruit has been deleted successfully"
+      }))
+  }
 
 });
 

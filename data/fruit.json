@@ -1,0 +1,22 @@
+[
+    {
+        "id": "a8284a9d-f6fc-4dba-a395-1064419b70fa",
+        "Family": "Sitrus",
+        "name": "Laym"
+    },
+    {
+        "id": "cd990faf-f642-4032-819c-d4f7582d1ecc",
+        "Family": "Tropik",
+        "name": "Ananas"
+    },
+    {
+        "id": "cf05c58e-d619-4674-924d-924be1a09fc9",
+        "Family": "Sitrus",
+        "name": "Mandarin"
+    },
+    {
+        "id": "b13ce3ef-b387-4c92-9b86-b6b57ad2d4c7",
+        "Family": "Tropik",
+        "name": "Banan"
+    }
+]

@@ -1,4 +1,37 @@
-
 [
-    
+    {
+        "id": "a184d2c5-0f1f-4efa-932e-ae95ef554f0f",
+        "Country": "Uzbekistan",
+        "Capital": "Tashkent"
+    },
+    {
+        "id": "00c6ad41-3052-4ef0-ab9b-6c5bfa50535a",
+        "Country": "United States of America",
+        "Capital": "Washington"
+    },
+    {
+        "id": "89f652fa-2d54-4558-b8c5-21b07b2a9df2",
+        "Country": "Russia",
+        "Capital": "Moscow"
+    },
+    {
+        "id": "c439417b-64d7-421c-9b62-734328259070",
+        "Country": "Saudi Arabia",
+        "Capital": "Riyadh"
+    },
+    {
+        "id": "5894d043-9be7-4fb9-82e4-54dff42b224f",
+        "Country": "Germany",
+        "Capital": "Berlin"
+    },
+    {
+        "id": "30433c54-5c37-41b0-b9dd-41ebb2a41833",
+        "Country": "France",
+        "Capital": "Parij"
+    },
+    {
+        "id": "ca8148ad-926a-4892-afbf-8ee070c13a9f",
+        "Country": "Angliya",
+        "Capital": "London"
+    }
 ]
